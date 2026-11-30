@@ -3,7 +3,7 @@ name = "nlr-ghe-screen"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.12"
 dependencies = [
     "building-energy-profiles",
     "cplex>=22.2.0.0",
@@ -22,6 +22,7 @@ dependencies = [
     "python-dotenv>=1.2.1",
     "rasterio>=1.4.3",
     "requests>=2.32.5",
+    "building-energy-profiles",
 ]
 
 [dependency-groups]
@@ -40,10 +41,5 @@ build-backend = "uv_build"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.uv.workspace]
-members = [
-    "building-energy-profiles",
-]
-
 [tool.uv.sources]
-building-energy-profiles = { workspace = true, editable = true }
+building-energy-profiles = { git = "https://github.com/NatLabRockies/building-energy-profiles.git", branch = "develop"}

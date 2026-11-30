@@ -1,5 +1,5 @@
-Microsoft Footprint Reference
-=============================
+Microsoft Footprint
+===================
 An open-access geospatial dataset containing over 1.4 billion computer generated building outlines globally.
 
 Usage

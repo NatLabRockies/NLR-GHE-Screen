@@ -173,7 +173,8 @@ def execute_milp(
 def execute_clustering(
         bbox: tuple[float],
         ghe_locations: gpd.GeoDataFrame,
-        use_network: bool = True
+        cluster_seed_idx: int,
+        use_network: bool = True,
 ):
     """Execute the full building clustering procedure
     
@@ -182,6 +183,7 @@ def execute_clustering(
     Args:
         bbox (Tuple[float]): A four float tuple of the form (lat_min, long_min, lat_max, long_max)
         ghe_locations (gpd.GeoDataFrame): Pre-aggregated GHE / waste heat source locations
+        cluster_seed_idx (int): The integer assignment associated with the cluster seed that should be used as the heart of the TEN cluster being created
         use_network (bool): Whether the clustering procedure should use road network or euclidian distances 
         
     Returns:
@@ -220,10 +222,8 @@ def execute_clustering(
 
         # Get all buildings near the selected cluster
         # and the centroid associated with that cluster
-        seed_idx = 250 # *** This needs to be dynamic somehow *** 
-
-        building_set = nearby_buildings[nearby_buildings['cluster'] == seed_idx].copy()
-        cluster_seed_centroid = seed_centroids.loc[seed_centroids['cluster'] == seed_idx, 'geometry']
+        building_set = nearby_buildings[nearby_buildings['cluster'] == cluster_seed_idx].copy()
+        cluster_seed_centroid = seed_centroids.loc[seed_centroids['cluster'] == cluster_seed_idx, 'geometry']
 
         # Find the distance between each of the buildings and the seed centroid
         if use_network:

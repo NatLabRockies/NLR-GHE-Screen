@@ -1,5 +1,5 @@
-OpenSteetMap Reference
-======================
+OpenSteetMap
+============
 OpenSteetMap is a free, open-source geospatial database that provides crowdsourced information regarding the geographic location, 
 physical shape and attributes of buildings and other spaces around the globe.
 

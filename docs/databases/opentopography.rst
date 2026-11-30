@@ -1,5 +1,5 @@
-OpenTopography Reference
-========================
+OpenTopography
+==============
 An open access high resolution topographic database funded by the US National Science Foundation
 
 Usage

@@ -3,7 +3,7 @@ import numpy as np
 import itertools
 
 from nlr_ghe_screen.clustering.milp import solve_cluster
-from load_scenarios import (
+from milp_load_scenarios import (
     solve_scenario,
     constant_profile,
     random_loads,

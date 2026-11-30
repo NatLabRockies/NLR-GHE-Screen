@@ -4,7 +4,7 @@ import pytest
 import time
   
 from nlr_ghe_screen.clustering.milp import solve_cluster 
-from load_scenarios import (
+from milp_load_scenarios import (
     Scenario,
     solve_scenario,
     random_loads,

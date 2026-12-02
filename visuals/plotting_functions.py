@@ -10,6 +10,8 @@ import numpy as np
 # MILP Plotting Functions
 # ---------------------------------------------------------------------------
 
+import matplotlib.pyplot as plt
+
 def plot_timeseries_loads(
         building_loads: list[float],
         building_types: list[str],
@@ -18,8 +20,37 @@ def plot_timeseries_loads(
         y_axis: str,
         show_legend: bool = False
 ):
+    fig_bg = "#FFFFFF"      # outer figure background
+    ax_bg = "#E8EFFB"       # plot area background
+    text_color = "#252A2F"
+    tick_color = "#252A2F"
+
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Inter", "Helvetica Neue", "Arial", "DejaVu Sans"],
+        "font.size": 14,
+        "axes.labelsize": 14,
+        "axes.titlesize": 14,
+        "axes.titleweight": "semibold",
+        "xtick.labelsize": 12,
+        "ytick.labelsize": 12,
+        "text.color": text_color,
+        "axes.labelcolor": text_color,
+        "xtick.color": tick_color,
+        "ytick.color": tick_color,
+    })
+
     fig, ax = plt.subplots(figsize=(12, 5))
-    colors = plt.cm.tab10.colors  
+
+    # Backgrounds
+    fig.patch.set_facecolor(fig_bg)
+    ax.set_facecolor(ax_bg)
+
+    # Remove the border
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    colors = plt.cm.tab10.colors
     for i, (load, type) in enumerate(zip(building_loads, building_types)):
         ax.plot(
             range(len(load)),
@@ -33,8 +64,11 @@ def plot_timeseries_loads(
     ax.set_title(title)
 
     if show_legend:
-        ax.legend(loc="center left", bbox_to_anchor=(1.01, 0.5), borderaxespad=0)
-        plt.tight_layout()
+        ax.legend(
+            loc="center left", bbox_to_anchor=(1.01, 0.5), borderaxespad=0,
+            frameon=False, labelcolor=text_color,
+        )
+    plt.tight_layout()
     plt.show()
 
 
@@ -169,6 +203,39 @@ def plot_network_graph(
 # Pareto Frontier Plotting Functions
 # ---------------------------------------------------------------------------
 
+def calculate_combo_cost(
+        combo: list[int], 
+        building_loads: list[list[float]],
+        building_sizes: list[float],
+        seed_idx: int,
+        weight_peak: int,
+        weight_net: int
+):
+    sel = [seed_idx, *combo]
+    
+    L = np.asarray(building_loads, dtype=float)
+    A = np.asarray(building_sizes, dtype=float)
+    AREA_NORM = A[sel].sum()
+
+    net_curve = L[sel].sum(axis=0)
+    norm_curve = net_curve / AREA_NORM
+    peak_norm = float(np.abs(norm_curve).max())
+    imbalance_norm = float(abs(norm_curve.sum()))
+
+    numerator = (
+        weight_peak * float(np.abs(net_curve).max())
+        + weight_net * float(abs(net_curve.sum()))
+    )
+    denominator = AREA_NORM
+
+    scale_factor = 1000
+    return (numerator / denominator), (
+        peak_norm * scale_factor, 
+        imbalance_norm * scale_factor, 
+        (numerator / denominator) * scale_factor
+    )
+
+
 def generate_pareto_combinations(
         building_loads: list[list[float]],
         building_sizes: list[float],
@@ -182,29 +249,15 @@ def generate_pareto_combinations(
     for weight_peak, weight_imbalance in [(i, 1 - i) for i in np.arange(0, 1, 0.1)]:
         for r in range(k_min - 1, len(other_loads) + 1):
             for combo in itertools.combinations(other_loads, r):
-                sel = [seed_idx, *combo]
-
-                L = np.asarray(building_loads, dtype=float)
-                A = np.asarray(building_sizes, dtype=float)
-                A_NORM = A[sel].sum()
-
-                net_curve = L[sel].sum(axis=0)
-                norm_curve = net_curve / A_NORM
-                peak_norm = float(np.abs(norm_curve).max())
-                imbalance_norm = float(abs(norm_curve.sum()))
-
-                numerator = (
-                    weight_peak * float(np.abs(net_curve).max())
-                    + weight_imbalance * float(abs(net_curve.sum()))
+                objective, res = calculate_combo_cost(
+                    combo,
+                    building_loads,
+                    building_sizes,
+                    seed_idx,
+                    weight_peak,
+                    weight_imbalance
                 )
-                denominator = A_NORM
-
-                scale_factor = 1000
-                results.append((
-                    peak_norm * scale_factor, 
-                    imbalance_norm * scale_factor, 
-                    (numerator / denominator) * scale_factor
-                ))
+                results.append(res)
         
     return results
 
@@ -213,7 +266,7 @@ def plot_pareto_fontier(
         building_sizes: list[float],
         seed_idx: int,
         k_min: int,
-):
+) -> int:
     results = generate_pareto_combinations(building_loads, building_sizes, seed_idx, k_min)
     x, y, c = (np.array(v, dtype=float) for v in zip(*results))
 
@@ -227,6 +280,7 @@ def plot_pareto_fontier(
         return mask
 
     mask = pareto_mask(x, y)
+    n_pareto = int(mask.sum())
 
     # Frontier points sorted by x so the line connects properly
     order = np.argsort(x[mask])
@@ -237,7 +291,7 @@ def plot_pareto_fontier(
     # All points, colored by third column
     order_c = np.argsort(c)  # draw high values last so they aren't buried
     sc = ax.scatter(x[order_c], y[order_c], c=c[order_c], cmap="viridis",
-                s=15, alpha=1.0, edgecolor="none")
+                    s=15, alpha=1.0, edgecolor="none")
 
     # Pareto frontier as a step line, with the frontier points outlined
     ax.step(fx, fy, where="post", color="red", linewidth=1.5, label="Pareto frontier")
@@ -254,3 +308,5 @@ def plot_pareto_fontier(
 
     plt.tight_layout()
     plt.show()
+
+    return n_pareto

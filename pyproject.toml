@@ -23,6 +23,7 @@ dependencies = [
     "rasterio>=1.4.3",
     "requests>=2.32.5",
     "building-energy-profiles",
+    "contextily>=1.7.1",
 ]
 
 [dependency-groups]

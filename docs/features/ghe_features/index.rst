@@ -1,10 +1,10 @@
-GHE Screening Features
+GHE Site Screening
 =============
 This page documents the scripts responsible for for the GHE site installation screening process. These scripts
 handle the parsing, filtering, and exporting of the GHE installation site data. The entire workflow procedure is executed
 through the :doc:`Main Execution <./cli/main_file>` file. 
 
-See the :doc:`GHE Site Screening Execution Page <execution>` for how to execute the main program workflow. 
+See the :doc:`GHE Site Screening Execution <execution>` page for how to execute the main program workflow. 
 
 .. toctree::
     :maxdepth: 1
@@ -15,13 +15,13 @@ See the :doc:`GHE Site Screening Execution Page <execution>` for how to execute 
 
 .. toctree::
     :maxdepth: 1
-    :caption: GeoJSON Procedures
+    :caption: GeoJSON Validation
 
     geojson/validate_geojson
 
 .. toctree::
     :maxdepth: 1
-    :caption: Processing
+    :caption: Data Processing
 
     processing/elevation_categorization
     processing/geometry_manipulation

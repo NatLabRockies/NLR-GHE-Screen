@@ -14,5 +14,20 @@ screening procedure.
 
 See the :doc:`GHE Procedure Execution <../features/ghe_features/execution>` page for information about how to execute the GHE installation site screening process
 
+Thermal Network Clustering
+--------------------------
+The thermal energy network clustering procedure is designed to identify optimal clusters of buildings that should be included in an 
+urban thermal network. Through this process, data on all buildings in the same user-defined area as the GHE site screening are gathered
+from ORNL USA Structures and Overture Maps databases. Using this data, a thermal load profile for each building is constructed using data 
+from both NLR ComStock and ResStock databases. These thermal load profiles are then passed through a mixed-integer linear programming (MILP)
+optimization function that selects the optimal subset of buildings to be included in the thermal energy network. 
+
+See the :doc:`Thermal Network Clustering <../features/clustering_featuers/index>` page for more information about the functions involved in the 
+clustering procedure. 
+
+See the :doc:`Thermal Network Clustering Workflow <../features/clustering_features/cluster_workflow>` page to get more information about the Python notebook that goes through the entire clustering
+process. 
+
+
 Land Cross Validation
 --------------------

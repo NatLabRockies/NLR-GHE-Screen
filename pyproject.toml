@@ -24,6 +24,7 @@ dependencies = [
     "requests>=2.32.5",
     "building-energy-profiles",
     "contextily>=1.7.1",
+    "myst-nb>=1.4.0",
 ]
 
 [dependency-groups]

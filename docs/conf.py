@@ -22,8 +22,10 @@ author = 'Joseph Barrows'
 extensions = [
     'sphinx.ext.autodoc',
     'sphinx.ext.autosummary',
+    "myst_nb",
 ]
 autosummary_generate = True
+nb_execution_mode = "off"
 
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']

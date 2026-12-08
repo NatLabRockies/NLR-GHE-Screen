@@ -1,4 +1,4 @@
-Cross Validation Features
+Land Cross Validation
 =========================
 This page describes how the user can utilize the ESA WorldCover database and cross validation scripts and python notebooks
 to interactively cross validate the different greenspaces, water bodies, and other areas gathered by the main program from

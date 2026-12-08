@@ -22,12 +22,11 @@ from ORNL USA Structures and Overture Maps databases. Using this data, a thermal
 from both NLR ComStock and ResStock databases. These thermal load profiles are then passed through a mixed-integer linear programming (MILP)
 optimization function that selects the optimal subset of buildings to be included in the thermal energy network. 
 
-See the :doc:`Thermal Network Clustering <../features/clustering_featuers/index>` page for more information about the functions involved in the 
+See the :doc:`Thermal Network Clustering <../features/clustering_features/index>` page for more information about the functions involved in the 
 clustering procedure. 
 
 See the :doc:`Thermal Network Clustering Workflow <../features/clustering_features/cluster_workflow>` page to get more information about the Python notebook that goes through the entire clustering
 process. 
-
 
 Land Cross Validation
 --------------------

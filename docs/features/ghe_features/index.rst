@@ -1,6 +1,10 @@
 GHE Screening Features
 =============
-The scripts responsible for the processes of parsing, filtering and exporting the final GHE location data
+This page documents the scripts responsible for for the GHE site installation screening process. These scripts
+handle the parsing, filtering, and exporting of the GHE installation site data. The entire workflow procedure is executed
+through the :doc:`Main Execution <./cli/main_file>` file. 
+
+See the :doc:`GHE Site Screening Execution Page <execution>` for how to execute the main program workflow. 
 
 .. toctree::
     :maxdepth: 1

@@ -8,11 +8,14 @@ Prerequisites
 
 **Installation** 
 ----------------------------
-Once you have all prerequisites installed, clone the repository using 
+Once you have all prerequisites installed, clone the github repository and sync all of the packages from uv. 
 
 .. code-block:: bash
 
-    git clone https://github.com/jhbarr/NLR-GHE-Screen
+    git clone https://github.com/NatLabRockies/NLR-GHE-Screen
+    uv sync
+
+
 
 **API Key Setup**
 -----------------

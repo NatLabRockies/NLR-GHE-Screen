@@ -1,6 +1,5 @@
 Main Execution (:py:mod:`nlr_ghe_screen.cli.main`)
 =======================================
-
 This page details the main execution file of the GHE Screen program
 
 Functions
@@ -10,16 +9,4 @@ Functions
    :members:
    :undoc-members:
    :show-inheritance:
-
-
-Dependencies
-------------
-**scripts**
-
-- parse_args.parse_arguments
-- osm_api.get_overpass
-- parse_geojson.parse_api_response
-- validate_geojson.validate_geojson
-- from geometry_manipulation: combine_geometries, classify_geometry
-- ms_cross_validation.cross_validate_osm_spaces
 

@@ -8,5 +8,3 @@ up and running on your local machine with minimal software installs required.
 
    prerequisites
    feature_overview
-   execution
-

@@ -7,6 +7,10 @@ OpenStreetMap.
 Additionally, the user can enrich the information pertaining to the water bodies gathered by the program using the HydroLakes
 dataset and the functions to gather and spatially join that information to aggregated water data from OSM. 
 
+*Note* - This process can only be used to cross validate green spaces and water bodies. Other areas aggregated by the GHE site screening 
+procedure such as parking lots and waste heat sources cannot be cross validated using this process. This is due to the lack of information 
+about such areas in the ESA WorldCover database. 
+
 Space Cross Validation Procedures
 ---------------------------
 To ensure the accuracy of the data provided by OpenStreetMap relating to the size and location of various kinds of greenspaces and water bodies, 
@@ -23,7 +27,7 @@ For informtion about the case studies, see :ref:`case-study`
 
 Cross Validation Visuals
 ------------------------
-cross_validation_visuals.ipynb
+See the :doc:`Space Cross Validation Workflow <cross_validation_workflow>` page 
 
 This notebook allows users to perform cross-validation on areas designated as greenspace and water using the ESA WorldCover database. 
 It leverages functionality from the processing/land_area_validation.py script to determine what percentage of the designated greenspace and water 
@@ -34,9 +38,6 @@ This allows for visual inspection and identification of potential patterns or in
 
 Additionally, users can inspect individual shape vectors alongside their corresponding ESA raster data to examine the composition 
 of land-use types within each shape.
-
-Functions
----------
 
 .. toctree::
     :maxdepth: 1

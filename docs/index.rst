@@ -19,8 +19,8 @@ Introduction to the program here
    :caption: Features
 
    features/ghe_features/index
-   features/cross_validation_features/index
    features/clustering_features/index
+   features/cross_validation_features/index
    visuals/index
 
 .. toctree::

@@ -30,3 +30,14 @@ process.
 
 Land Cross Validation
 --------------------
+To ensure the accuracy of the data provided by OpenStreetMap relating to the size and location of various kinds of greenspaces and water bodies, a cross-validation 
+workflow was created. The user can utilize these methods to run analytical and visual checks on the results of the GHE site screening process. 
+
+See the :doc:`Space Cross Validation <../features/cross_validation_features/index>` page for more information about this process
+
+Visualization notebooks
+----------------------
+There is a large variety of data involved in the entire GHE site screening / thermal network clustering process. Therefore, these Python notebooks were created
+to allow the user to better visualize that data and understand its structure, contents, and how it's involved in the overall processes. 
+
+See the :doc:`Process Visualization Notebooks <../visuals/index>` page for more information pertaining to what these different notebooks visualize and how to use them. 

@@ -1,6 +1,8 @@
 API Reference
 =============
-The scripts responsible for sending queries to the necessary databases.
+This page documents the scripts responsible for handling the necessary API calls to the third-party databases
+used in the GHE site screening and thermal network clustering processes. These databases are: OpenStreetMap, Open Topography,
+ORNL USA Structures, and Overture Maps. 
 
 .. toctree::
     :maxdepth: 1

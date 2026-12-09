@@ -38,6 +38,11 @@ def get_building_load_profiles(
     internal functions are temporary and only the load profile data remains. Therefore, recalculations redownload
     data.
 
+    For each building, all buildings of the same type in the same state and counties that are within 40%
+    of the square footage size of the provided building are gathered. From that set of buildings, the thermal load
+    profile for the median building is returned by the function. If the function cannot find any set of buildings,
+    the current building is simply skipped over and no load profile is returned. 
+
     Args:
         buildings_types (list[str]): A list of the building types whose load profiles should be aggregated
             These must match either Comstock or Restock naming conventions

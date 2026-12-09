@@ -1,4 +1,4 @@
-Building Footprint Aggregation (:py:mod:`nlr_ghe_screen.api.building_footprint_api`)
+Building Data Aggregation (:py:mod:`nlr_ghe_screen.api.building_footprint_api`)
 ==============================================================
 
 This page details the various functions involved with querying both the OvertureMaps and ORNL USA Structures databases via 

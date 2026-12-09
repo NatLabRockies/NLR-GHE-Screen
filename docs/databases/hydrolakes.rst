@@ -9,10 +9,11 @@ Usage
 -----
 This database is used to enrich the data pertaining to the water bodies gathered by the program from the OpenStreetMap database. 
 Though this functionality is not currently integrated into the final program workflow, a user can view what water bodies within 
-their defined area have relevant HydroLAKES information through the cross_validation_visuals.ipynb python notebook. 
+their defined area have relevant HydroLAKES information through the :doc:`Land Cross Validation <../features/cross_validation_features/index>`
+page.
 
-There does not exist an API for this database, therefore, the critical information is contained in a geoparquet file in the src/nlr_ghe_screen/data/
-folder. 
+There does not exist an API or URL endpoint for this dataset, therefore, the entire dataset is contained in a compressed geoparquet file 
+located in the src/nlr_ghe_screen/processing/data/global_lake_info.parquet file.
 
 License
 ------

@@ -3,10 +3,12 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-NLR GHE Screen documentation
+NLR GHE Screen Documentation
 ============================
-Introduction to the program here
+This page contains the documentation for the NLR Screening Tool for Thermal Energy Networks. This software package allows users to identify 
+potential ground heat exchanger (GHE) installation sites in urban areas and identify potential thermal energy networks surrounding those GHEs. 
 
+The following pages contain information regarding what featuresare included in this software, how they work, the data sources used, and how that data is scraped using various APIs. 
 
 .. toctree::
    :maxdepth: 2

@@ -5,6 +5,8 @@ This dataset is curated and updated by FEMA and ORNL. Each building structure ha
 estimated sq footage, type, primary occupancy type. This data is partially measured but some of it is based on machine learning estimates. 
 For more information about the database, see the `ORNL USA Structures Website <https://gis-fema.hub.arcgis.com/pages/usa-structures>`_
 
+See the :doc:`Building Data API <../features/api/building_footprint_api>` page for more information about how the API queries are structured and handled by the program. 
+
 Usage
 -----
 This dataset can be queried and joined with information from MS footprint or OvertureMaps to enrich building footprint and metadata

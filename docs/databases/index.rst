@@ -1,7 +1,7 @@
 Database Reference
 ==================
-Reference guide for the different data sources utilized in the GHE Screening and building clustering
-processes
+This page documents all of the third-party database resources utililzed in the GHE site screening, thermal network
+clustering, and land cross validation processes. 
 
 .. toctree::
     :maxdepth: 1

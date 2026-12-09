@@ -1,12 +1,16 @@
 OpenSteetMap
 ============
 OpenSteetMap is a free, open-source geospatial database that provides crowdsourced information regarding the geographic location, 
-physical shape and attributes of buildings and other spaces around the globe.
+physical shape and attributes of buildings and other spaces around the globe. See the `OpenStreetMap Website <https://www.openstreetmap.org/about/>_`
+for more information about OSM. 
+
+The data from OSM was aggregated using the public Overpass API instance. See the 
+:doc:`OSM API <../features/api/osm_api>` page for more information about how the API queries are structured and handled by the program. 
 
 Usage
 -----
-This database was used in order to compile a dataset containing all possible greenspace and parking lot locations within a given user defined
-boundary where ground heat exchangers (GHEs) could theoretically be installed. 
+This database was used to compile a dataset containing all possible GHE installation sites within a user-defined urban area. Specifically,
+the program searches for all green spaces, parking lots, and water bodies within that area, as those are the best locations for GHE installation. 
 
 Tags
 ----

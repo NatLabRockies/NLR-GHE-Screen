@@ -1,13 +1,22 @@
 ESA WorldCover
 ==============
-This is a freely accessible global land cover map produced at high resolution 10-meter scale. It categorizes areas on the earth's 
-surface based on what kind of vegetation / land use predominates that area. 
+ESA WorldCover is a freely accessible global land cover dataset produced by the European Space Agency (ESA). It provides
+a 10-meter spatial resolution raster dataset that covers the globe. It classifies those 10-meter areas on the Earth's surface 
+into 11 distinct land cover classes according to what kind of land cover predominates those areas. These classes are: tree cover,
+shrubland, grassland, cropland, bare / spare vegetation, snow and ice, water bodies, wetland, mangroves, moss and lichen, and built-up. 
+For more information about the dataset, reference the `ESA WorldCover <https://esa-worldcover.org/en/>_` page. 
 
 Usage
 -----
-This data was used in the process of software development to cross reference the accuracy of the OpenStreetMap greenspace data. As of the 
-most recent software version, the data is not integrated into the final program to help with any cross validation procedures. However, a user can
-utilize it's functionality through the cross_validation_visuals.ipynb Python notebook to manually check the accuracy of the OSM database themselves. 
+This data is used in the land cross-validation process to ensure the accuracy of the green space and water body gathered from OpenStreetMap
+as part of the GHE site screening process. See the :doc:`Land Cross Validation <../features/cross_validation_features/index>` page for 
+more information about how the data is used in the cross-validation process. 
+
+The data is gathered directly from a URL endpoint without the use of an intermediate API. The data is organized into 'tiles', and so 
+the program must calculate all of the raster tiles that are within the boundary of a user-defined urban area. Then, for each of those tiles
+there is a distinct ESA WorldCover URL endpoint, which the program the directly queries. The raster data is saved in a .tif
+file in the /src/imports/worldcover_clip.tif file. This file is recompiled every time the cross-validation procedure
+is executed. 
 
 License
 -------

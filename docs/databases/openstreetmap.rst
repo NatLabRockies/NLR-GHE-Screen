@@ -1,7 +1,7 @@
 OpenSteetMap
 ============
 OpenSteetMap is a free, open-source geospatial database that provides crowdsourced information regarding the geographic location, 
-physical shape and attributes of buildings and other spaces around the globe. See the `OpenStreetMap Website <https://www.openstreetmap.org/about/>_`
+physical shape and attributes of buildings and other spaces around the globe. See the `OpenStreetMap Website <https://www.openstreetmap.org/about/>`_
 for more information about OSM. 
 
 The data from OSM was aggregated using the public Overpass API instance. See the 

@@ -4,7 +4,7 @@ ESA WorldCover is a freely accessible global land cover dataset produced by the 
 a 10-meter spatial resolution raster dataset that covers the globe. It classifies those 10-meter areas on the Earth's surface 
 into 11 distinct land cover classes according to what kind of land cover predominates those areas. These classes are: tree cover,
 shrubland, grassland, cropland, bare / spare vegetation, snow and ice, water bodies, wetland, mangroves, moss and lichen, and built-up. 
-For more information about the dataset, reference the `ESA WorldCover <https://esa-worldcover.org/en/>_` page. 
+For more information about the dataset, reference the `ESA WorldCover <https://esa-worldcover.org/en/>`_ page. 
 
 Usage
 -----

@@ -124,7 +124,7 @@ def aggregate_load_data(
 
 def execute_milp(
         building_data: gpd.GeoDataFrame,
-        building_loads: gpd.GeoDataFrame,
+        building_net_loads: list[float],
         seed_idx: int,
         k_min: int,
         weight_peak: float = 0.5,
@@ -136,7 +136,7 @@ def execute_milp(
 
     Args:
         building_data (gpd.GeoDataFrame): A dataframe containing information about the buildings to be clustered
-        building_loads (gpd.GeoDataFrame): A dataframe with the load profiles of the provided buildings
+        building_net_loads (list[float]): A list of the net load profiles for each of the buildings 
         seed_idx (int): The index of the load that must be included in the final MILP result
         weight_peak (float): The cost function weight that should be applied to the peak term
         weight_net (float): The cost function weight that should be applied to the imbalance term
@@ -145,13 +145,13 @@ def execute_milp(
         dict: A dictionary containing the results of the MILP 
     """
     # Exract the necessary information from the parameters
-    building_loads = [b['net_load'].tolist() for b in building_loads]
+    # building_loads = [b['net_load'].tolist() for b in building_loads]
     building_sizes = building_data['sqfeet'].tolist()
     building_distances = building_data['centroid_distance'].tolist()
 
     # Execute MILP clustering for the selected cluster
     milp_result = solve_dinkelbach_milp(
-        loads=building_loads,
+        loads=building_net_loads,
         areas=building_sizes,
         distances=building_distances,
         distance_cap=cplex.infinity,
